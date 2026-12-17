@@ -21,6 +21,7 @@ function sidebar(english) {
     page('mobile/', '移动端', 'Mobile clients'),
     page('server/', '服务端', 'Server'),
     page('community', '社区项目', 'Community projects'),
+    page('privacy', '隐私政策', 'Privacy policy'),
     page('breaking-changes', '不兼容变更记录', 'Breaking changes'),
     {
       text: english ? 'Development' : '开发',
