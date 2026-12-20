@@ -13,4 +13,4 @@ Run `echo "$XDG_SESSION_TYPE"` in a desktop terminal to check your session type.
 
 ## Enable the tool in SyncClipboard
 
-Open **System settings → Clipboard access**. You can set the reader and writer independently.
+Open “System settings → Clipboard access”. You can set the reader and writer independently.

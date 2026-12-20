@@ -13,8 +13,7 @@
 
 ## 连接设备
 
-服务器准备好后，将需要共享剪贴板的设备连接到同一个服务器。根据设备选择对应的设置方法：
+服务器准备好后，将客户端连接到服务器。
 
-- **Windows、macOS 或 Linux**：在桌面客户端中[添加同步账号](./desktop/accounts)。
-- **Android**：在 [SyncClipboard Mobile](./mobile/#android) 中打开「设置 → 服务器配置 → 添加」，填写服务器信息。
-- **iPhone 或 iPad**：[导入快捷指令](./mobile/#ios)，按提示填写服务器信息。
+- **Windows、macOS 或 Linux**：[添加同步账号](./desktop/accounts)
+- **Android、iPhone 或 iPad**：[添加服务器配置](./mobile/servers)

@@ -21,3 +21,37 @@
     margin-right: 12px;
   }
 }
+
+.vp-doc .mobile-crop {
+  margin: 24px auto;
+  border-radius: 12px;
+}
+
+.mobile-crop-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 635px;
+  margin: 24px auto;
+}
+
+.mobile-crop-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+
+/* Let the recovery screenshot set the row height in each language. */
+.mobile-crop-pair a:first-child {
+  position: relative;
+}
+
+.mobile-crop-pair a:first-child img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}

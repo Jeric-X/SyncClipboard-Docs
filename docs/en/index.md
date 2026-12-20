@@ -8,14 +8,13 @@ import IntroHistory from '../.vitepress/theme/IntroHistory.vue'
 
 # SyncClipboard
 
-<IntroHistory alt="SyncClipboard history panels on Windows, Linux, and macOS." />
+<IntroHistory alt="The desktop and iPhone clipboard histories show the same documentation checklist." />
 
-SyncClipboard syncs clipboard contents across devices. Copy text, an image, or a file on one device and paste it on another connected to the same server.
+SyncClipboard is a cross-platform clipboard sync tool with the following features:
 
-On Windows, macOS, Linux, and Android, the client can automatically sync the clipboard in the background. On iPhone and iPad, shortcuts support manual or semi-automatic uploads and downloads of clipboard contents.
-
-Clipboard history can be searched by text or file name. Frequently used items can be saved as favorites, and tags help organize records. The official SyncClipboard server also supports syncing history across devices.
-
-SyncClipboard also enhances the local clipboard by supporting image copy and paste between apps and folders, downloading original images when copying from web pages, and improving compatibility with image formats such as HEIC and WebP.
+- Copy and paste text, images, and files across devices
+- Sync silently in the background in real time
+- Manage and sync clipboard history
+- More clipboard utilities
 
 [Start syncing →](./getting-started)

@@ -6,7 +6,7 @@ In some configurations, SyncClipboard needs input device permissions to listen f
 
 The desktop session (X11 or Wayland) and the selected backend determine whether input device permissions are required. By default, SyncClipboard needs input device permissions on Wayland to listen for global hotkeys and simulate key presses.
 
-If global hotkeys do not respond or SyncClipboard cannot simulate key presses to copy or paste, try switching the backend under **System settings → General → Global hotkey backend**.
+If global hotkeys do not respond or SyncClipboard cannot simulate key presses to copy or paste, try switching the backend under “System settings → General → Global hotkey backend”.
 
 | Desktop session | Global hotkey backend option | Input mechanism | Device permissions required? |
 | --- | --- | --- | --- |

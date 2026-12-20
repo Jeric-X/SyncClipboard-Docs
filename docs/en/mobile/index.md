@@ -1,21 +1,8 @@
-# Mobile clients
+# Download and install
 
-## iOS
-### Use [Shortcuts](https://apps.apple.com/us/app/shortcuts/id1462947752)  
+Download SyncClipboard for mobile from [GitHub](https://github.com/Jeric-X/syncclipboard-mobile/releases/latest).
 
-> [!WARNING]
-> When importing the shortcut, you may be unable to edit the server information ([#306](https://github.com/Jeric-X/SyncClipboard/issues/306)). You can import it without changing the server information first, then edit the server information in the shortcut afterward.
->
+- **Android** — Requires Android 7.0 or later. Download the APK and follow the installation prompts.
+- **iPhone and iPad** — Requires iOS or iPadOS 16.4 or later. Download the IPA and sign it before installing it.
 
-- Sync manually, import this [Shortcut](https://www.icloud.com/shortcuts/321944d62831416f9d2ba7917917686a)
-- Sync Automatically, import this [Shortcut](https://www.icloud.com/shortcuts/05e7ac5aca5f4f588b776117cf740587). This shortcut keeps running in the background forever, you need to stop it manually. You can also change whether to send notifications and querying interval time manullay.
-
-## Android
-### Use [SyncClipboard Mobile](https://github.com/Jeric-X/syncclipboard-mobile)
-
-- Quick manual trigger from notification center, home screen shortcut, and share menu
-- Supports background sync
-- Clipboard history and history sync
-- Auto-upload SMS verification codes
-
-For more clients and tools, see [Community projects](../community).
+On iPhone and iPad, you can also sync with [Shortcuts](./ios-shortcuts#standalone) without installing the app.

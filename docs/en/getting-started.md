@@ -16,5 +16,4 @@ The official SyncClipboard server supports real-time clipboard sync and clipboar
 Once the server is ready, connect each device that will share the clipboard to the same server.
 
 - **Windows, macOS, or Linux** — [Add a sync account](./desktop/accounts) in the desktop client.
-- **Android** — In [SyncClipboard Mobile](./mobile/#android), go to **Settings → Server Configuration → Add** and enter the server details.
-- **iPhone or iPad** — [Import the shortcut](./mobile/#ios) and enter the server details when prompted.
+- **Android, iPhone, or iPad** — [Add a server configuration](./mobile/servers) in the mobile client.

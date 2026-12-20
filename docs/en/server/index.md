@@ -1,19 +1,49 @@
----
-outline: [2, 3]
----
+# Official server
 
-# Server
-## Standalone Server
-[SyncClipboard.Server](https://github.com/Jeric-X/SyncClipboard/releases/) is cross-platform, depends on [ASP.NET Core 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Run with:
-```
+Download [SyncClipboard.Server](https://github.com/Jeric-X/SyncClipboard/releases/) and install the [ASP.NET Core 10.0 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Run the following command from the directory containing `SyncClipboard.Server.dll`.
+
+```shell
 dotnet /path/to/SyncClipboard.Server.dll --contentRoot ./
 ```
-Content root folder is `SyncClipboard.Server.dll`'s parent folder. Writing permission is needed. Choosing a different content root folder is possible. Copy a new `appsettings.json` to the folder and run with:
-```
-dotnet /path/to/SyncClipboard.Server.dll --contentRoot /path/to/contentRoot
+
+The server needs write access to this directory. To use a different directory, copy `appsettings.json` there and pass its path to `--contentRoot`.
+
+## Docker
+
+```shell
+# docker
+docker run -d \
+  --name=syncclipboard-server \
+  -p 5033:5033 \
+  -e SYNCCLIPBOARD_USERNAME=your_username \
+  -e SYNCCLIPBOARD_PASSWORD=your_password \
+  -v /data/syncclipboard-server:/app/data \
+  --restart unless-stopped \
+  jericx/syncclipboard-server:latest
+
+# docker compose
+curl -sL https://github.com/Jeric-X/SyncClipboard/raw/master/src/SyncClipboard.Server/docker-compose.yml >> docker-compose.yml
+docker compose up -d
 ```
 
-### Server Configuration
+On first startup, the container creates `appsettings.json` in `/app/data`, mapped to `/data/syncclipboard-server` on the host. Use container paths in the configuration file.
+
+## Arch Linux
+
+You can install it directly from [AUR](https://aur.archlinux.org/packages/syncclipboard-server) (maintained by [@devome](https://github.com/devome)):
+
+```shell
+paru -Sy syncclipboard-server
+```
+
+The configuration file path is `/etc/syncclipboard/appsettings.json`. After modifying the configuration, you can start the service using `systemctl` command:
+
+```shell
+sudo systemctl enable --now syncclipboard.service
+```
+
+## Server configuration
+
 `appsettings.json` is the config file.
 ```jsonc
 {
@@ -59,59 +89,6 @@ Username and password can be set by environment variables. When the environment 
 > [!WARNING]  
 > HTTP transmits data in plaintext. When deploying the server on a public network, please enable HTTPS or configure HTTPS using a reverse proxy tool. If obtaining a certificate from a certificate authority is not possible, it is recommended to use the open-source tool [mkcert](https://github.com/FiloSottile/mkcert) or other methods to generate a self-signed certificate.
 
-### Docker
+## Other server options
 
-```shell
-# docker
-docker run -d \
-  --name=syncclipboard-server \
-  -p 5033:5033 \
-  -e SYNCCLIPBOARD_USERNAME=your_username \
-  -e SYNCCLIPBOARD_PASSWORD=your_password \
-  -v /data/syncclipboard-server:/app/data \
-  --restart unless-stopped \
-  jericx/syncclipboard-server:latest
-
-# docker compose
-curl -sL https://github.com/Jeric-X/SyncClipboard/raw/master/src/SyncClipboard.Server/docker-compose.yml >> docker-compose.yml
-docker compose up -d
-```
-
-After the container starts for the first time, a default `appsettings.json` will be automatically created in the container directory `/app/data` (which corresponds to the host directory `/data/syncclipboard-server`).  
-When modifying `appsettings.json`, pay attention to the file path mapping between the container and the host.
-
-### Arch Linux
-
-You can install it directly from [AUR](https://aur.archlinux.org/packages/syncclipboard-server) (maintained by [@devome](https://github.com/devome)):
-
-```shell
-paru -Sy syncclipboard-server
-```
-
-The configuration file path is `/etc/syncclipboard/appsettings.json`. After modifying the configuration, you can start the service using `systemctl` command:
-
-```shell
-sudo systemctl enable --now syncclipboard.service
-```
-
-## Desktop Client Built-in Server
-Desktop client (Windows/Linux/macOS) has a built-in server, can be configured with GUI.
-
-## WebDAV Server
-  
-Tested server：   
-- ✓ [Nextcloud](https://nextcloud.com/)
-- ✓ [AList](https://alist.nn.ci/)
-- ✓ [InfiniCLOUD](https://infini-cloud.net/en/)
-- ✓ [aliyundrive-webdav](https://github.com/messense/aliyundrive-webdav)
-
-## S3 Server
-The desktop client supports AWS S3 via the official AWS SDK, and also supports OSS providers that expose an S3-compatible API.  
-When adding an account, choose `S3` and configure:
-
-- `Server Address`: Optional. Leave empty for AWS; set your endpoint for S3-compatible providers.
-- `Region`: Signing region, for example `us-east-1`.
-- `Bucket Name`: Bucket used to store `SyncClipboard.json` and `file/` objects.
-- `Object Prefix`: Optional. Recommended to isolate data with a dedicated prefix (for example `syncclipboard`).
-- `Force Path-Style Addressing`: Recommended for many S3-compatible providers.
-- `Access Key ID` / `Secret Access Key`: Access credentials.
+On a local network, you can use the [desktop client’s built-in server](../desktop/builtin-server). You can also sync the clipboard with [WebDAV](./compatible#webdav) or [S3](./compatible#s3).

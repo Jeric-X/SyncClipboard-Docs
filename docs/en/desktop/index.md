@@ -31,7 +31,7 @@ brew install --cask Jeric-X/tap/syncclipboard
 
 > [!NOTE]
 > - System requirements: macOS 12.7 or later on Apple silicon, macOS 13.3 or later on Intel.
-> - If macOS says the developer cannot be verified, open **System Settings → Privacy & Security** and click **Open Anyway**.
+> - If macOS says the developer cannot be verified, open “System Settings → Privacy & Security” and click **Open Anyway**.
 > - If macOS says the app is damaged or otherwise reports that it cannot be opened, open Terminal and run `sudo xattr -d com.apple.quarantine /Applications/SyncClipboard.app`.
 
 ## Linux

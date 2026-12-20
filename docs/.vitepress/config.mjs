@@ -18,8 +18,26 @@ function sidebar(english) {
         page('desktop/linux-clipboard-tools', 'Linux 剪贴板辅助工具', 'Linux clipboard tools')
       ]
     },
-    page('mobile/', '移动端', 'Mobile clients'),
-    page('server/', '服务端', 'Server'),
+    {
+      text: english ? 'Mobile clients' : '移动客户端',
+      items: [
+        page('mobile/', '下载与安装', 'Download and install'),
+        page('mobile/servers', '服务器配置', 'Server configuration'),
+        page('mobile/sync', '自动同步', 'Auto sync'),
+        page('mobile/quick-actions', '手动同步', 'Manual sync'),
+        page('mobile/history', '历史记录', 'History'),
+        page('mobile/sms', '自动上传验证码', 'Auto-upload verification codes'),
+        page('mobile/ios-shortcuts', 'iOS 快捷指令', 'iOS Shortcuts')
+      ]
+    },
+    {
+      text: english ? 'Server' : '服务端',
+      items: [
+        page('server/', '官方服务器', 'Official server'),
+        page('server/compatible', '兼容服务器', 'Compatible servers'),
+        page('server/mdns', '使用 mDNS 地址', 'Use an mDNS address')
+      ]
+    },
     page('community', '社区项目', 'Community projects'),
     page('privacy', '隐私政策', 'Privacy policy'),
     page('breaking-changes', '不兼容变更记录', 'Breaking changes'),
@@ -36,6 +54,7 @@ function sidebar(english) {
 
 export default defineConfig({
   title: 'SyncClipboard',
+  srcExclude: ['mobile/SCREENSHOTS.md'],
   description: 'SyncClipboard 桌面端、移动端和服务器使用文档',
   lang: 'zh-CN',
   head: [['link', { rel: 'icon', href: '/icon.png' }]],

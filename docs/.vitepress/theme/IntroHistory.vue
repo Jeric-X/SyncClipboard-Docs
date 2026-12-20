@@ -1,30 +1,39 @@
 <script setup>
 import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData } from 'vitepress'
 
-defineProps({ alt: { type: String, required: true } })
+defineProps({
+  alt: { type: String, required: true }
+})
 
-const { isDark } = useData()
-const historyImage = computed(() => withBase(
-  isDark.value ? '/images/intro-history/dark.webp' : '/images/intro-history/light.webp'
-))
+const images = import.meta.glob('../../../assets/screenshots/intro/*.png', {
+  eager: true,
+  import: 'default'
+})
+
+const { lang, isDark } = useData()
+const image = computed(() => {
+  const locale = lang.value.startsWith('zh') ? 'zh' : 'en'
+  const theme = isDark.value ? 'dark' : 'light'
+  return images[`../../../assets/screenshots/intro/${locale}-${theme}.png`]
+})
 </script>
 
 <template>
-  <a class="intro-history" :href="historyImage" data-no-router>
-    <img :src="historyImage" :alt="alt" width="2768" height="1768">
+  <a class="intro-history" :href="image" data-no-router>
+    <img :src="image" :alt="alt" width="1920" height="1440">
   </a>
 </template>
 
 <style scoped>
 .intro-history {
   display: block;
-  width: 80%;
-  margin: 24px auto clamp(24px, 3vw, 48px);
+  /* Compensate for the transparent margins around the exported screenshot. */
+  margin: 0 -4% -2%;
+  cursor: zoom-in;
 }
 
 .intro-history img {
-  display: block;
   width: 100%;
   height: auto;
 }

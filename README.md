@@ -11,6 +11,8 @@ npm run docs:dev
 
 打开终端输出的本地地址。中文页面在 `docs/`，对应的英文页面在 `docs/en/`。侧栏和语言设置在 `docs/.vitepress/config.mjs`。
 
+移动端截图的设备、取景、命名和转换方法见[移动端文档截图规范](docs/mobile/SCREENSHOTS.md)。
+
 检查静态构建和页面链接：
 
 ```sh
