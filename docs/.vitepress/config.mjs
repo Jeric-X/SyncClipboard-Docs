@@ -33,7 +33,8 @@ function sidebar(english) {
     {
       text: english ? 'Server' : '服务端',
       items: [
-        page('server/', '官方服务器', 'Official server'),
+        page('server/', '部署', 'Deployment'),
+        page('server/recovery', '密码重置', 'Password reset'),
         page('server/compatible', '兼容服务器', 'Compatible servers'),
         page('server/mdns', '使用 mDNS 地址', 'Use an mDNS address')
       ]
